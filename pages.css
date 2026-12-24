@@ -1,0 +1,75 @@
+/* The inside pages: one template. Same column, colors and type as paint.css.
+   Opening (.split), photos with words (.grid), two-column text (.duo), short lists (.list), photo with list (.beside), questions (.faq), closing (.go or .ask).
+   Each page then has one part of its own, styled in that page's file. */
+:root{--gutv:max(var(--edge),(100vw - 1200px)/2)}
+/* menu */
+nav .logo svg,dialog .logo svg,.foot .logo svg{display:block;height:42px;width:auto}nav .logo,dialog .logo{margin-right:auto;padding-block:8px}
+.logo .a{fill:currentColor}.logo .b{fill:var(--logo,currentColor)}.logo.mark svg{height:46px}
+nav .open,dialog .open{display:none;font:inherit;font-weight:650;font-size:16px;color:inherit;background:none;border:3px solid currentColor;padding:8px 14px;min-height:44px;cursor:pointer}
+nav .links a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px}
+nav.light,nav.red{color:var(--paper)}nav.red .btn{background:var(--paper);color:var(--black)}nav.red .btn:hover{color:var(--paper)}
+nav.plain,.foot{--logo:var(--red)}
+dialog{border:0;padding:0;margin:0;width:100%;max-width:none;height:100dvh;max-height:none;background:var(--black);color:var(--paper);overflow-y:auto}
+dialog .open{display:block}dialog .top{height:62px;display:flex;align-items:center;justify-content:space-between}
+dialog .big{display:grid;padding-block:min(5vh,40px)}dialog .big a{font-weight:850;font-stretch:125%;letter-spacing:-.045em;line-height:1;font-size:min(10.4vw,60px,8.4dvh);padding-block:min(1.5dvh,12px);text-decoration:none}
+dialog .big a[aria-current],dialog .big a:hover{color:var(--teal)}dialog :focus-visible{outline-color:var(--teal)}dialog p{padding-bottom:40px}dialog .btn::before{background:var(--deep)}
+dialog[open]{animation:drop .35s cubic-bezier(.16,1,.3,1)}@keyframes drop{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+@media(max-width:1120px){nav .open{display:block}}
+@media(max-width:560px){nav .btn{display:none}}
+@media(max-width:760px){nav .logo svg,dialog .logo svg{height:36px}.logo.mark svg{height:42px}}
+/* footer */
+.foot{align-items:flex-start}.foot .logo{flex:1 0 100%}.foot .logo svg{height:56px}.foot .links{flex:1 0 100%;display:flex;flex-wrap:wrap;gap:4px 26px;font-size:18px;font-weight:650}.foot .links a{padding-block:8px}.foot p:last-child{max-width:80ch}
+/* words */
+h1{font-size:clamp(42px,6.1vw,92px)}.lead{font-size:20px;max-width:52ch}h2+.lead{margin-top:20px}
+.band{padding-block:clamp(64px,7vw,110px)}
+.on{margin-top:26px}.on a{font-weight:650;text-decoration-thickness:2px;display:inline-block;padding-block:8px}
+.list h3,.grid h3{font-size:clamp(22px,2vw,30px);font-weight:800;font-stretch:115%;letter-spacing:-.03em;line-height:1.05}
+.big3{font-size:clamp(28px,3.2vw,48px);font-weight:850;font-stretch:125%;letter-spacing:-.045em;line-height:1}
+.quote p{font-size:clamp(26px,3.1vw,44px);font-weight:750;font-stretch:115%;letter-spacing:-.03em;line-height:1.12;max-width:26ch}.quote cite{display:block;font-style:normal;margin-top:16px}
+/* opening: words on a flat color, photo beside it, caption on black. Each page has its own color. */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(88dvh,800px);background:var(--c,var(--sand));color:var(--i,var(--black))}
+.split.red{--c:var(--red);--i:var(--paper)}.split.deep{--c:var(--deep);--i:var(--paper)}.split.teal{--c:var(--teal)}.split.cedar{--c:var(--cedar)}
+.split>div{align-self:end;padding:clamp(104px,9vw,140px) clamp(24px,3.4vw,56px) clamp(40px,4.4vw,64px) var(--gutv)}
+.split h1{font-size:clamp(42px,5.1vw,78px)}.about .split h1{font-size:clamp(42px,4.1vw,64px)}.split .lead{margin-top:26px;max-width:40ch}.split .btn{margin-top:30px}
+.split figure{display:flex;flex-direction:column;min-height:0}.split .shot{flex:1;position:relative;min-height:0;overflow:hidden}.split img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.split figcaption{background:var(--black);color:var(--paper);font-size:16px;line-height:1.4;padding:13px var(--edge) 14px 22px}
+.btn.pale::before,.split.deep .btn::before{background:var(--black)}
+/* a menu never sits on a photo */
+@media(min-width:761px){.split figure{margin-top:74px}}
+/* photos with words under them. g4 to g7 say how many of the 12 columns a photo takes. */
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(36px,4vw,60px) clamp(16px,2vw,28px);margin-top:44px;align-items:start}
+.grid li{grid-column:span 4}.grid .g5{grid-column:span 5}.grid .g6{grid-column:span 6}.grid .g7{grid-column:span 7}
+.grid figure{overflow:hidden;aspect-ratio:var(--r,3/4)}.grid img{width:100%;height:100%;object-fit:cover}.grid h3{margin-top:18px}.grid p{margin-top:8px;max-width:46ch}
+.grid .kind{margin-top:16px;font-weight:650}.grid .kind+h3{margin-top:4px}.grid h3 a{text-decoration-thickness:2px;text-underline-offset:5px}.grid h3 a:hover{text-decoration-thickness:4px}.grid [hidden]{display:none}
+/* two-column text and lists */
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(44px,5vw,80px) clamp(36px,6vw,96px)}.duo h2{font-size:clamp(32px,3.8vw,54px)}.duo p{margin-top:18px;font-size:20px;max-width:46ch}
+.list{margin-top:34px;display:grid;gap:26px}.list p{margin-top:6px;max-width:50ch;font-size:18px}.list.two{margin-top:44px;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(30px,5vw,80px)}
+.beside{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(30px,5vw,80px);align-items:start}.beside figure{aspect-ratio:3/4;overflow:hidden}.beside img{width:100%;height:100%;object-fit:cover}
+.deep-band{background:var(--deep);color:var(--paper)}.teal-band{background:var(--teal)}.sand-band{background:var(--sand)}
+/* closing band */
+.go{background:var(--red);color:var(--paper)}.go .in{padding-block:clamp(60px,6.6vw,100px);display:flex;flex-wrap:wrap;gap:28px 60px;align-items:center;justify-content:space-between}.go h2{max-width:16ch}
+.ask.in{align-items:start}
+/* repair bars */
+.len{margin:34px 0 0;display:grid;gap:6px}.len li{background:var(--red);color:var(--paper);padding:16px 22px 20px;transform-origin:left}.len li:nth-child(2){width:72.7%;background:var(--black)}.len .x{font-size:clamp(26px,2.6vw,42px);line-height:1.1}.len p{font-size:18px;max-width:64ch}.len p+p{margin-top:4px}
+/* questions */
+.faq{margin-top:34px;display:grid;gap:6px}.faq details{background:var(--sand)}.faq summary{font-weight:750;font-stretch:112%;font-size:clamp(20px,1.7vw,24px);letter-spacing:-.02em;line-height:1.2;padding:20px 60px 20px 22px;cursor:pointer;list-style:none;position:relative}.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:22px;top:50%;translate:0 -52%;font-size:32px;font-weight:500;line-height:1}.faq [open] summary::after{content:"\2212"}
+.faq p{padding:0 60px 24px 22px;max-width:70ch}.faq summary:hover{background:var(--black);color:var(--paper)}.sand-band .faq details{background:var(--paper)}
+/* Journal posts */
+.post .split h1{font-size:clamp(38px,4.2vw,64px)}.post .split .kind{font-weight:650;margin-bottom:16px}
+.story{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(36px,6vw,96px);align-items:start}
+.story .text>*{max-width:62ch}.story .text p,.story .text li{font-size:20px;line-height:1.6}.story .text p+p{margin-top:20px}
+.story .text h2{font-size:clamp(28px,2.7vw,40px);line-height:1;margin:48px 0 16px}.story .text figure{margin-block:44px 40px;max-width:none}.story .text figcaption{margin-top:10px;font-size:16px}
+.story .text .quote{margin-block:44px}.story .text .quote p{font-size:clamp(26px,2.5vw,36px);line-height:1.15}
+.story .from{margin-top:44px!important;font-size:16px!important}
+.facts{background:var(--sand);padding:26px 26px 30px;position:sticky;top:24px}.facts h2{font-size:28px;letter-spacing:-.03em;line-height:1}.facts dl{margin-top:18px;display:grid;gap:14px}.facts dt{font-weight:700}
+@media(max-width:760px){
+ h1,.split h1,.about .split h1{font-size:clamp(38px,11.2vw,56px)}.post .split h1{font-size:clamp(34px,9.6vw,50px)}
+ .split{grid-template-columns:minmax(0,1fr);min-height:0}.split>div{padding:96px 20px 36px}.split .shot{flex:none;aspect-ratio:1/1}.split figcaption{padding:12px 20px 14px}
+ .grid{grid-template-columns:minmax(0,1fr);margin-top:30px}.grid li:nth-child(n){grid-column:auto}
+ .duo,.beside,.list.two,.story{grid-template-columns:minmax(0,1fr)}.list.two{gap:26px}.facts{position:static}
+ .len li:nth-child(2){width:80%}.faq p{padding-right:22px}
+}
+/* photos just below the opening wait until the opening has loaded, or the first touch */
+.hold img{display:none}
+.coat{overflow:hidden}.wide43{aspect-ratio:4/3}
