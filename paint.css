@@ -50,7 +50,7 @@ nav .links{display:flex;gap:26px}nav .links a{text-decoration:none;font-weight:5
 /* commission form */
 .ask{padding-block:clamp(64px,7vw,110px);background:var(--red);color:var(--paper);display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(30px,5vw,90px)}
 .ask h2{font-size:clamp(34px,3.9vw,56px)}.ask>div>p{margin-top:22px;max-width:36ch;font-size:20px}
-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.wide{grid-column:1/-1}.f label{font-weight:650;display:block;margin-bottom:6px}.hint{font-size:16px;margin-top:6px}
+form[hidden]{display:none}form:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.wide{grid-column:1/-1}.f label{font-weight:650;display:block;margin-bottom:6px}.hint{font-size:16px;margin-top:6px}
 .f input,select,textarea{width:100%;background:var(--paper);color:var(--black);border:3px solid var(--paper);border-radius:0;padding:13px;min-height:54px}
 .ask .btn{background:var(--black)}.ask .btn::before{background:var(--deep)}.ask :focus-visible{outline-color:var(--paper)}.ask .err{color:var(--paper);font-weight:650}.ask [aria-invalid=true]{border-color:var(--black)!important}
 footer{padding-block:30px 40px;font-size:16px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}

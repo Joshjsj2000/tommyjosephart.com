@@ -50,5 +50,17 @@ if (pick) {
   });
 }
 
+// Journal: swap the black panel for the YouTube player, only when someone presses it.
+const screen = document.getElementById('screen');
+if (screen) screen.querySelector('a').addEventListener('click', e => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey) return; // a new tab still opens YouTube
+  e.preventDefault();
+  const f = document.createElement('iframe');
+  f.src = `https://www.youtube-nocookie.com/embed/videoseries?list=${screen.dataset.list}&autoplay=1&rel=0`;
+  f.title = 'Missing in Alaska, video playlist'; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+  f.referrerPolicy = 'strict-origin-when-cross-origin';
+  screen.replaceChildren(f); f.focus();
+});
+
 // The timeline and the pole change the page height, so measure every trigger again.
 ScrollTrigger.sort(); ScrollTrigger.refresh();
