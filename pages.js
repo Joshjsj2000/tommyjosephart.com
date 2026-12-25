@@ -36,21 +36,7 @@ if (time) gsap.matchMedia().add('(min-width:900px)', () => {
   return () => { time.classList.remove('live'); all.forEach(t => t.kill()); };
 });
 
-// Journal: show one kind of post at a time.
-const pick = document.getElementById('pick');
-if (pick) {
-  const posts = [...document.querySelectorAll('[data-kind]')], said = document.getElementById('said');
-  pick.hidden = false;
-  pick.addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b) return;
-    pick.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
-    posts.forEach(p => { p.hidden = b.value !== '' && p.dataset.kind !== b.value; });
-    said.textContent = posts.filter(p => !p.hidden).length + ' shown';
-    ScrollTrigger.refresh();
-  });
-}
-
-// Journal: swap the black panel for the YouTube player, only when someone presses it.
+// In the news: swap the black panel for the YouTube player, only when someone presses it.
 const screen = document.getElementById('screen');
 if (screen) screen.querySelector('a').addEventListener('click', e => {
   if (e.metaKey || e.ctrlKey || e.shiftKey) return; // a new tab still opens YouTube
